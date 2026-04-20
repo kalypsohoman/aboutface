@@ -1,0 +1,27 @@
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+python-multipart==0.0.9
+
+# Face embeddings — FaceNet512 (512-d) via deepface.
+# First run downloads ~250 MB of model weights to ~/.deepface/
+deepface==0.0.93
+tf-keras>=2.16
+
+# Post-quantum signatures — ML-DSA-65 (CRYSTALS-Dilithium3, NIST FIPS 204)
+#
+# Option A — liboqs-python (preferred, ~1 ms sign/verify)
+#   Wraps the NIST reference C implementation via liboqs.
+#   Requires the liboqs shared library:
+#     macOS:  brew install liboqs
+#     Ubuntu: see https://github.com/open-quantum-safe/liboqs#building
+#   Then: pip install liboqs-python
+liboqs-python>=0.10.0
+#
+# Option B — dilithium-py (pure-Python fallback, ~200 ms sign/verify)
+#   No compiled deps; used automatically if liboqs-python is not installed.
+dilithium-py==1.0.1
+
+# Utilities
+Pillow==10.3.0
+numpy==1.26.4
+cryptography==42.0.8
